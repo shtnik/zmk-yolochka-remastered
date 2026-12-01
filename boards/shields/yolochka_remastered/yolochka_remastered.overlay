@@ -14,6 +14,24 @@
             low-power-enable;
         };
     };
+
+    /* The five status LEDs have their own data line, P0.08.
+     * SPI1 needs SCK routed to a pin (hardware limitation of nRF52840
+     * SPIM instances that share resources with TWIM). P0.09 is unused. */
+    status_leds_default: status_leds_default {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 9)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 8)>;
+        };
+    };
+
+    status_leds_sleep: status_leds_sleep {
+        group1 {
+            psels = <NRF_PSEL(SPIM_SCK, 0, 9)>,
+                    <NRF_PSEL(SPIM_MOSI, 0, 8)>;
+            low-power-enable;
+        };
+    };
 };
 
 &spi3 {
@@ -44,5 +62,58 @@
 / {
     chosen {
         zmk,underglow = &led_strip;
+    };
+
+    behaviors {
+        status_leds_garland: status_leds_garland {
+            compatible = "zmk,behavior-status-leds-garland";
+            #binding-cells = <0>;
+        };
+
+        batt_status: batt_status {
+            compatible = "zmk,behavior-status-leds-batt-status";
+            #binding-cells = <0>;
+        };
+
+        bt_status: bt_status {
+            compatible = "zmk,behavior-status-leds-bt-status";
+            #binding-cells = <0>;
+        };
+
+        bt_clear: bt_clear {
+            compatible = "zmk,behavior-status-leds-bt-clear";
+            #binding-cells = <0>;
+        };
+
+        bt_clear_all: bt_clear_all {
+            compatible = "zmk,behavior-status-leds-bt-clear-all";
+            #binding-cells = <0>;
+        };
+    };
+};
+
+/* Second LED group: five status LEDs driven separately over SPI1 on P0.08. */
+&spi1 {
+    compatible = "nordic,nrf-spim";
+    status = "okay";
+
+    pinctrl-0 = <&status_leds_default>;
+    pinctrl-1 = <&status_leds_sleep>;
+    pinctrl-names = "default", "sleep";
+
+    status_led_strip: ws2812@0 {
+        compatible = "worldsemi,ws2812-spi";
+
+        /* SPI */
+        reg = <0>;
+        spi-max-frequency = <4000000>;
+
+        /* WS2812 */
+        chain-length = <5>;
+        spi-one-frame = <0x70>;
+        spi-zero-frame = <0x40>;
+        color-mapping = <LED_COLOR_ID_GREEN
+                         LED_COLOR_ID_RED
+                         LED_COLOR_ID_BLUE>;
     };
 };
