@@ -53,7 +53,7 @@
         };
 
         r_parenthesis {
-            bindings = <&none>;
+            bindings = <&kp RIGHT_PARENTHESIS>;
             key-positions = <5 6>;
         };
 
