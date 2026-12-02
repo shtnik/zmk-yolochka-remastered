@@ -31,44 +31,214 @@
     combos {
         compatible = "zmk,combos";
 
-        ju-enter {
-            bindings = <&kp ENTER>;
-            key-positions = <6 16>;
-            layers = <0 2>;
-        };
-
-        fr-enter {
-            bindings = <&kp ENTER>;
-            key-positions = <13 3>;
-            layers = <0 3>;
-        };
-
         go-settings {
             bindings = <&to 5>;
             key-positions = <32 33>;
             layers = <4>;
         };
+
+        esc {
+            bindings = <&kp ESCAPE>;
+            key-positions = <0 1>;
+        };
+
+        tab {
+            bindings = <&kp TAB>;
+            key-positions = <10 11>;
+        };
+
+        l_parenthesis {
+            bindings = <&kp LEFT_PARENTHESIS>;
+            key-positions = <3 4>;
+        };
+
+        r_parenthesis {
+            bindings = <&none>;
+            key-positions = <5 6>;
+        };
+
+        l_bracket {
+            bindings = <&kp LEFT_BRACKET>;
+            key-positions = <13 14>;
+        };
+
+        r_bracket {
+            bindings = <&kp RIGHT_BRACKET>;
+            key-positions = <15 16>;
+        };
+
+        l_brace {
+            bindings = <&kp LEFT_BRACE>;
+            key-positions = <24 23>;
+        };
+
+        r_brace {
+            bindings = <&kp RIGHT_BRACE>;
+            key-positions = <25 26>;
+        };
+
+        pipe {
+            bindings = <&kp PIPE>;
+            key-positions = <16 17>;
+        };
+
+        backslash {
+            bindings = <&kp BACKSLASH>;
+            key-positions = <17 18>;
+        };
+
+        plus {
+            bindings = <&kp PLUS>;
+            key-positions = <23 22>;
+        };
+
+        minus {
+            bindings = <&kp MINUS>;
+            key-positions = <27 26>;
+        };
+
+        underscore {
+            bindings = <&kp UNDERSCORE>;
+            key-positions = <27 28>;
+        };
+
+        asterisk {
+            bindings = <&kp ASTERISK>;
+            key-positions = <22 21>;
+        };
+
+        equal {
+            bindings = <&kp EQUAL>;
+            key-positions = <16 17 18>;
+        };
+
+        exclamation {
+            bindings = <&kp EXCL>;
+            key-positions = <13 12 11>;
+        };
+
+        tilde {
+            bindings = <&kp TILDE>;
+            key-positions = <13 12>;
+        };
+
+        grave {
+            bindings = <&kp GRAVE>;
+            key-positions = <12 11>;
+        };
+
+        dolar {
+            bindings = <&kp DOLLAR>;
+            key-positions = <7 16>;
+        };
+
+        caret {
+            bindings = <&kp CARET>;
+            key-positions = <2 13>;
+        };
+
+        hash {
+            bindings = <&kp HASH>;
+            key-positions = <3 2>;
+        };
+
+        percent {
+            bindings = <&kp PERCENT>;
+            key-positions = <6 7>;
+        };
+
+        ampersand {
+            bindings = <&kp AMPERSAND>;
+            key-positions = <7 8>;
+        };
+
+        at {
+            bindings = <&kp AT_SIGN>;
+            key-positions = <2 1>;
+        };
+
+        capslock {
+            bindings = <&kp CAPSLOCK>;
+            key-positions = <20 21>;
+        };
+
+        apostrophy {
+            bindings = <&kp APOSTROPHE>;
+            key-positions = <19 18>;
+        };
+
+        x {
+            bindings = <&kp LEFT_BRACKET>;
+            key-positions = <8 9>;
+        };
+
+        diehard {
+            bindings = <&kp RIGHT_BRACKET>;
+            key-positions = <29 28>;
+        };
     };
 };
 
 / {
+    behaviors {
+        hml: hml {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HML";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
+            hold-trigger-on-release;
+            hold-trigger-key-positions = <32 31 30 24 23 22 21 20 10 11 13 12 4 3 2 0 1 35 34 33 14>;
+        };
+
+        hmr: hmr {
+            compatible = "zmk,behavior-hold-tap";
+            label = "HMR";
+            bindings = <&kp>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
+            hold-trigger-on-release;
+            hold-trigger-key-positions = <30 31 32 34 35 33 25 26 27 28 29 19 18 17 15 5 16 6 7 8 9>;
+        };
+
+        bksp_layer: bksp_layer {
+            compatible = "zmk,behavior-hold-tap";
+            label = "BKSP_LAYER";
+            bindings = <&mo>, <&kp>;
+
+            #binding-cells = <2>;
+            tapping-term-ms = <200>;
+            quick-tap-ms = <175>;
+            require-prior-idle-ms = <150>;
+            flavor = "balanced";
+        };
+    };
+
     keymap {
         compatible = "zmk,keymap";
 
         default {
             label = "Default";
             bindings = <
-&kp Q  &kp W  &kp E      &kp R      &kp T  &kp Y  &kp U  &kp I      &kp O       &kp P
-&kp A  &kp S  &kp D      &kp F      &kp G  &kp H  &kp J  &kp K      &kp L       &kp SEMICOLON
-&kp Z  &kp X  &kp C      &kp V      &kp B  &kp N  &kp M  &kp COMMA  &kp PERIOD  &kp SLASH
-&mo 2  &mo 1  &kp SPACE  &kp SPACE  &mo 1  &mo 3
+&kp Q              &kp W                &kp E            &kp R                &kp T                    &kp Y  &kp U                 &kp I             &kp O                 &kp P
+&hml LEFT_SHIFT A  &hml LEFT_CONTROL S  &hml LEFT_ALT D  &hml LEFT_COMMAND F  &kp G                    &kp H  &hmr RIGHT_COMMAND J  &hmr RIGHT_ALT K  &hmr RIGHT_CONTROL L  &hmr RIGHT_SHIFT SEMICOLON
+&kp Z              &kp X                &kp C            &kp V                &kp B                    &kp N  &kp M                 &kp COMMA         &kp PERIOD            &kp SLASH
+&mo 2              &mo 1                &kp SPACE        &kp ENTER            &bksp_layer 1 BACKSPACE  &mo 3
             >;
         };
 
         upper {
             bindings = <
-&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_0   &kp HOME       &kp UP            &kp RIGHT          &kp MINUS      &kp EQUAL
-&kp TAB       &none         &kp GRAVE     &kp PAGE_UP   &kp PAGE_DOWN  &kp LEFT       &kp DOWN          &kp END            &kp DOT        &kp SINGLE_QUOTE
+&kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5   &kp NUMBER_6   &kp NUMBER_7      &kp NUMBER_8       &kp NUMBER_9   &kp NUMBER_0
+&kp TAB       &none         &kp GRAVE     &kp PAGE_UP   &kp PAGE_DOWN  &kp LEFT       &kp DOWN          &kp UP             &kp RIGHT      &kp SINGLE_QUOTE
 &kp NUMBER_5  &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9   &kp BACKSPACE  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp KP_SLASH
 &kp ENTER     &mo 4         &none         &none         &mo 4          &kp ENTER
             >;
@@ -109,10 +279,10 @@
         kb_control_layer {
             label = "KBCTRL";
             bindings = <
-&bootloader     &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none         &rgb_ug RGB_ON   &rgb_ug RGB_OFF  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &bootloader
-&sys_reset      &none         &none         &none         &bt BT_NXT    &rgb_ug RGB_EFR  &rgb_ug RGB_EFF  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &sys_reset
-&bt_clear_all   &bt_clear     &none         &none         &bt BT_PRV    &rgb_ug RGB_SPD  &rgb_ug RGB_SPI  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &studio_unlock
-&batt_status     &bt_status    &to 0         &to 0         &none         &status_leds_garland
+&bootloader    &bt BT_SEL 0  &bt BT_SEL 1  &bt BT_SEL 2  &none       &rgb_ug RGB_ON        &rgb_ug RGB_OFF  &rgb_ug RGB_BRD  &rgb_ug RGB_BRI  &bootloader
+&sys_reset     &none         &none         &none         &bt BT_NXT  &rgb_ug RGB_EFR       &rgb_ug RGB_EFF  &rgb_ug RGB_SAD  &rgb_ug RGB_SAI  &sys_reset
+&bt_clear_all  &bt_clear     &none         &none         &bt BT_PRV  &rgb_ug RGB_SPD       &rgb_ug RGB_SPI  &rgb_ug RGB_HUD  &rgb_ug RGB_HUI  &studio_unlock
+&batt_status   &bt_status    &to 0         &to 0         &none       &status_leds_garland
             >;
         };
     };
