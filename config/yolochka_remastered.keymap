@@ -176,6 +176,18 @@
             bindings = <&kp RIGHT_BRACKET>;
             key-positions = <29 28>;
         };
+
+        l_c_mute {
+            bindings = <&kp C_MUTE>;
+            key-positions = <10 11>;
+            layers = <2>;
+        };
+
+        r_c_mute {
+            bindings = <&kp C_MUTE>;
+            key-positions = <19 18>;
+            layers = <3>;
+        };
     };
 };
 
@@ -249,20 +261,20 @@
         left-finger {
             label = "LeftFinger";
             bindings = <
-&kp ESCAPE  &none         &none           &none             &none         &trans  &trans  &trans  &trans  &trans
-&caps_word  &kp LEFT_GUI  &kp LEFT_SHIFT  &kp LEFT_CONTROL  &kp LEFT_ALT  &trans  &trans  &trans  &trans  &trans
-&none       &none         &none           &none             &none         &trans  &trans  &trans  &trans  &trans
-&none       &none         &none           &trans            &trans        &trans
+&kp EXCLAMATION    &kp AT_SIGN      &kp HASH        &kp DOLLAR        &kp PERCENT  &kp CARET  &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+&kp C_VOLUME_DOWN  &kp C_VOLUME_UP  &kp C_PREVIOUS  &kp C_PLAY_PAUSE  &kp C_NEXT   &trans     &trans         &trans        &trans                &trans
+&none              &none            &none           &none             &none        &trans     &trans         &trans        &trans                &trans
+&none              &none            &none           &trans            &trans       &trans
             >;
         };
 
         right-finger {
             label = "RightFinger";
             bindings = <
-&trans  &trans  &trans  &trans  &trans  &none         &none              &none            &none          &kp INSERT
-&trans  &trans  &trans  &trans  &trans  &kp LEFT_ALT  &kp RIGHT_CONTROL  &kp RIGHT_SHIFT  &kp RIGHT_GUI  &none
-&trans  &trans  &trans  &trans  &trans  &kp DELETE    &none              &none            &none          &none
-&trans  &trans  &trans  &none   &none   &none
+&kp EXCLAMATION  &kp AT_SIGN  &kp HASH  &kp DOLLAR  &kp PERCENT  &kp CARET   &kp AMPERSAND  &kp ASTERISK  &kp LEFT_PARENTHESIS  &kp RIGHT_PARENTHESIS
+&trans           &trans       &trans    &trans      &trans       &kp C_NEXT  &kp C_PP       &kp C_PREV    &kp C_VOLUME_UP       &kp C_VOLUME_DOWN
+&trans           &trans       &trans    &trans      &trans       &none       &none          &none         &none                 &none
+&trans           &trans       &trans    &none       &none        &none
             >;
         };
 
