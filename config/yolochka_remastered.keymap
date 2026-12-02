@@ -45,6 +45,7 @@
         tab {
             bindings = <&kp TAB>;
             key-positions = <10 11>;
+            layers = <0>;
         };
 
         l_parenthesis {
@@ -165,6 +166,7 @@
         apostrophy {
             bindings = <&kp APOSTROPHE>;
             key-positions = <19 18>;
+            layers = <0>;
         };
 
         x {
@@ -252,7 +254,7 @@
 &kp NUMBER_1  &kp NUMBER_2  &kp NUMBER_3  &kp NUMBER_4  &kp NUMBER_5   &kp NUMBER_6   &kp NUMBER_7      &kp NUMBER_8       &kp NUMBER_9   &kp NUMBER_0
 &kp TAB       &none         &kp GRAVE     &kp PAGE_UP   &kp PAGE_DOWN  &kp LEFT       &kp DOWN          &kp UP             &kp RIGHT      &kp SINGLE_QUOTE
 &kp NUMBER_5  &kp NUMBER_6  &kp NUMBER_7  &kp NUMBER_8  &kp NUMBER_9   &kp BACKSPACE  &kp LEFT_BRACKET  &kp RIGHT_BRACKET  &kp BACKSLASH  &kp KP_SLASH
-&kp ENTER     &mo 4         &none         &none         &mo 4          &kp ENTER
+&mo 4         &trans        &none         &none         &trans         &mo 4
             >;
 
             label = "Upper";
